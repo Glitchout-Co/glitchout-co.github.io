@@ -1,93 +1,125 @@
 <!doctype html>
-<html lang="en" data-theme="system">
+<html lang="en-AU">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Card Hub — Home</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="assets/bat.png" type="image/png" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <meta name="description" content="This former CardHub address is now a doorway to the original Glitchout Co. website.">
+  <title>Glitchout Co. | Welcome</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f2f3fb;
+      --muted: #b5bad0;
+      --cyan: #8ef5f2;
+      --violet: #c9b2ff;
+      --surface: #10121b;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 5vw, 4rem);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 22%, #102931 0%, transparent 52%),
+        radial-gradient(ellipse at 84% 76%, #251d3b 0%, transparent 48%),
+        #0b0d13;
+    }
+    main {
+      width: min(100%, 45rem);
+      border: 1px solid #42465c;
+      border-radius: 1.15rem;
+      background: var(--surface);
+      box-shadow: 0 1.5rem 5rem #05060a9e;
+      padding: clamp(1.6rem, 6vw, 4rem);
+      position: relative;
+      overflow: hidden;
+    }
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet) 64%, transparent);
+    }
+    .address {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 clamp(1.7rem, 5vw, 2.6rem);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .875rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .address::before {
+      content: "";
+      width: .58rem;
+      height: .58rem;
+      background: var(--cyan);
+      box-shadow: .18rem .18rem var(--violet);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 9vw, 5.5rem);
+      letter-spacing: -.075em;
+      font-weight: 820;
+      line-height: .98;
+      text-wrap: balance;
+    }
+    h1 span { color: var(--cyan); }
+    .motto {
+      margin: .8rem 0 1.5rem;
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: var(--violet);
+      font-weight: 650;
+      line-height: 1.45;
+    }
+    .intro {
+      max-width: 40ch;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 1.6rem;
+    }
+    .entry {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: .72rem 1rem;
+      border-radius: .55rem;
+      background: var(--cyan);
+      color: #0a2025;
+      text-align: center;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .entry:hover { background: #b9fffd; }
+    .entry:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
+    .destination {
+      margin: .7rem 0 0;
+      color: var(--muted);
+      font: .875rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+  </style>
 </head>
-
 <body>
-
-  <!-- Loading overlay -->
-    <div id="loading" class="loading" aria-live="polite" aria-busy="true">
-      <img src="./assets/bat_flap.gif" alt="Loading…" class="loading-bat">
-      <p class="loading__text">Loading…</p>
-    </div>
-  <!-- End Loading Overlay-->
-
-  <!-- Sticky site header -->
-  <header class="site-header container sticky">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <a href="https://naequarwe.github.io/index.html" class="hide-link"><strong>Card&nbsp;Hub</strong></a>
-    </div>
-    <nav class="site-nav">
-      <a aria-current="page" class="disable">Home</a>
-      <a href="yugioh/index.html">Yu-Gi-Oh!</a>
-      <a href="mtg/index.html">MTG</a>
-      <a href="pokemon/index.html">Pokémon</a>
-    </nav>
-    <button id="themeToggle" class="btn icon" aria-label="Toggle theme">🌓</button>
-  </header>
-
   <main>
-    <!-- Big hero banner -->
-    <section class="hero hero--banner" role="banner" aria-label="Welcome">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__overlay" aria-hidden="true"></div>
-      <div class="hero__inner container">
-        <h1 class="hero__title">Your Trading Card Hub</h1>
-        <p class="hero__subtitle">Deck showcases, rules & quick links — all in one place.</p>
-        <div class="hero__actions">
-          <a class="btn primary" href="yugioh/index.html">Open Yu-Gi-Oh!</a>
-          <a class="btn" href="mtg/index.html">Open MTG</a>
-          <a class="btn" href="pokemon/index.html">Open Pokémon</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Grid like buttons-->
-    <section class="grid-3 container">
-      <!-- Yu-Gi-Oh -->
-      <article class="card yugioh-card">
-        <a href="yugioh/index.html" class="card-link">
-          <h2>Yu-Gi-Oh!</h2>
-          <p class="muted">Deck showcase, test hands, and cheat sheets.</p>
-        </a>
-      </article>
-
-      <!-- MTG -->
-      <article class="card mtg-card">
-        <a href="mtg/index.html" class="card-link">
-          <h2>MTG</h2>
-          <p class="muted">Decks, rules primers, and board-state guides.</p>
-        </a>
-      </article>
-
-      <!-- Pokémon -->
-      <article class="card pokemon-card">
-        <a href="pokemon/index.html" class="card-link">
-          <h2>Pokémon</h2>
-          <p class="muted">Decklists, matchups, and notes.</p>
-        </a>
-      </article>
-    </section>
+    <p class="address">Former CardHub address</p>
+    <h1>Glitch<span>out</span> Co.</h1>
+    <p class="motto">Break the pattern, build the future.</p>
+    <p class="intro">You’ve reached the old CardHub address. For projects, stories and case studies, head to the original Glitchout Co. website.</p>
+    <a class="entry" href="https://naequarwe.github.io/">Enter Glitchout Co.</a>
+    <p class="destination">naequarwe.github.io</p>
   </main>
-
-  <footer class="site-footer container">
-    <small>&copy; <span id="year"></span> Card Hub</small>
-  </footer>
-
-  <script src="main.js"></script>
-  <script>
-  // show as early as possible
-  document.addEventListener("DOMContentLoaded", () => showLoader?.());
-
-  // hide when page fully loaded
-  window.addEventListener("load", () => hideLoader?.());
-</script>
-
 </body>
 </html>
