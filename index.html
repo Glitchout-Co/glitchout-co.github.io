@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./assets/glitchout-home/glitchout-co.webp">
   <meta name="theme-color" content="#0c1019">
   <meta name="description" content="Glitchout Co. is an independent workshop for learning tools, creative experiments and digital companions.">
   <title>Glitchout Co. | Independent Digital Workshop</title>
@@ -35,7 +36,9 @@
       display: inline-flex; align-items: center; gap: .65rem; min-height: 44px;
       font-family: var(--mono); font-weight: 750; letter-spacing: -.04em; text-decoration: none;
     }
-    .brand-mark { width: .85rem; height: .85rem; background: var(--cyan); box-shadow: .18rem .18rem var(--violet); }
+    .brand-mark { width: 44px; height: 44px; flex: none; display: block; border-radius: .5rem; object-fit: contain; }
+    .foot-brand { display: inline-flex; align-items: center; gap: .55rem; }
+    .foot-brand .brand-mark { width: 34px; height: 34px; }
     nav { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
     nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--muted); }
     nav a:hover, .foot a:hover { color: var(--cyan); text-decoration: underline; }
@@ -62,24 +65,16 @@
       color: #082323; font-weight: 760; text-decoration: none;
     }
     .cta:hover { background: #b7fff8; }
-    .signal {
-      display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 16rem); justify-self: center;
-      border: 1px solid #3a4960; border-radius: 1rem;
-      background:
-        linear-gradient(#8af4ee15 1px, transparent 1px) 0 0 / 1.3rem 1.3rem,
-        linear-gradient(90deg, #8af4ee15 1px, transparent 1px) 0 0 / 1.3rem 1.3rem,
-        radial-gradient(ellipse, #2b5260 0%, #15172a 73%);
-    }
-    .signal i {
-      width: 44%; aspect-ratio: 1; border: clamp(4px, 1vw, 8px) solid var(--cyan);
-      transform: rotate(15deg);
-      box-shadow: .45rem .45rem 0 -.1rem #1b243c, .75rem .75rem 0 -.1rem var(--violet), 0 0 2.2rem #86f4f242;
-      position: relative;
-    }
-    .signal i::after {
-      content: ""; position: absolute; width: 18%; aspect-ratio: 1;
-      top: 40%; left: 40%; background: var(--ink); box-shadow: 0 0 .95rem var(--cyan);
-    }
+    .signal { margin: 0; width: min(100%, 20rem); justify-self: center; }
+    .signal img { width: 100%; height: auto; display: block; border-radius: .9rem; border: 1px solid #46556a; }
+    .strip { border-block: 1px solid var(--line); padding-block: clamp(1.6rem, 4vw, 2.6rem); position: relative; }
+    .strip::before { content: ""; position: absolute; inset: -2px auto auto 0; width: 4.4rem; height: 4px; background: linear-gradient(90deg,var(--cyan) 0 47%, transparent 47% 58%,#e189fa 58% 100%); }
+    .card-top { display: flex; align-items: center; gap: .85rem; }
+    .project-icon { border: 1px solid #46556a; display: block; border-radius: .6rem; }
+    .news { padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-left: 3px solid #e189fa; border-radius: .3rem .8rem .8rem .3rem; margin-block: 0 clamp(2.7rem,6vw,4.6rem); }
+    .news p + p { color: var(--muted); line-height: 1.55; margin-top: .35rem; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; }
+    @media (prefers-reduced-motion: no-preference) { .cta:active { box-shadow: 3px 2px #e189fa,-2px -1px #69e8e0; } }
     section { scroll-margin-top: 1rem; }
     .section-title { font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.045em; margin: .2rem 0 .55rem; line-height: 1.15; }
     .section-intro { max-width: 58ch; color: var(--muted); line-height: 1.6; }
@@ -115,22 +110,34 @@
     .foot a { min-height: 44px; display: inline-flex; align-items: center; color: inherit; }
     @media (max-width: 46rem) {
       .hero { grid-template-columns: 1fr; }
-      .signal { display: none; }
+      .signal { width: min(40vw, 9rem); justify-self: start; }
+      .hero .signal { grid-row: 1; }
     }
     @media (max-width: 27rem) {
       .bar { align-items: flex-start; }
       nav { width: 100%; gap: .1rem 1rem; }
     }
+@font-face{font-family:"HACKED";src:url(./assets/glitchout-home/hacked.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap;}@font-face{font-family:"Space Grotesk";src:url(./assets/glitchout-home/space-grotesk.ttf) format("truetype");font-weight:300 700;font-style:normal;font-display:swap;}
+    .brand, nav, h2, h3, .motto, .cta { font-family: "Space Grotesk", system-ui, sans-serif; }
+    h2.section-title, .card h3 { font-weight: 500; }
+    .hero h1 { font-family: "HACKED", "Space Grotesk", sans-serif; font-size: clamp(2rem, 8.9vw, 6rem); letter-spacing: .015em; font-weight: 400; line-height: 1.03; text-transform: uppercase; }
+    .hero h1 .word { white-space: nowrap; color: var(--ink); }
+    .hero h1 .out { color: var(--cyan); }
+    .hero h1 .co { font-family: "Space Grotesk", sans-serif; font-size: .49em; color: var(--muted); text-transform: none; white-space: nowrap; }
+    .lede, .section-intro, .card p, .news p:not(.label) { font-family: "Times New Roman", Times, serif; font-size: 1.17rem; line-height: 1.58; }
+    .font-credit { font-size: .82rem; color: var(--muted); line-height: 1.5; padding-bottom: .6rem; }
+    .font-credit a { min-height: 0; display: inline; }
   </style>
+
 </head>
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <header>
     <div class="bar">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Glitchout Co.</a>
+      <a class="brand" href="#main-content"><img class="brand-mark" src="./assets/glitchout-home/glitchout-co.webp" width="44" height="44" alt="">Glitchout Co.</a>
       <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#original">Original site</a>
+        <a href="#about">About</a>
+        <a href="#projects">Apps &amp; projects</a>
         <a href="https://github.com/Glitchout-Co">GitHub</a>
       </nav>
     </div>
@@ -139,20 +146,25 @@
     <section class="hero" aria-labelledby="studio-name">
       <div>
         <p class="label">Independent digital workshop</p>
-        <h1 id="studio-name">Glitch<span>out</span> Co.</h1>
-        <p class="motto">Break the pattern, build the future.</p>
-        <p class="lede">A home for practical learning tools, digital companions and small ideas worth building.</p>
-        <a class="cta" href="#projects">Explore the projects</a>
+        <h1 id="studio-name"><span class="word">GLITCH<span class="out">OUT</span></span> <span class="co">Co.</span></h1>
+        <p class="motto">Break the pattern. Build the future.</p>
+        <p class="lede">I make tools I want to use and share what I learn along the way.</p>
+        <a class="cta" href="https://glitchout-co.github.io/Python-Pocket-Lab/">Open Python Pocket Lab</a>
       </div>
-      <div class="signal" aria-hidden="true"><i></i></div>
+      <figure class="signal"><img alt="Glitchout Co. broken-ring logo" width="480" height="480" src="./assets/glitchout-home/glitchout-co.webp"></figure>
+    </section>
+    <section id="about" class="strip" aria-labelledby="about-title">
+      <p class="label">About the workshop</p>
+      <h2 id="about-title" class="section-title">Learn by building.</h2>
+      <p class="section-intro">Glitchout Co. is an independent workshop for personal software projects. It started with a simple idea: when I want to learn something, I build a tool I can use to practise it. Python Pocket Lab is the first one you can try.</p>
     </section>
     <section id="projects" class="projects" aria-labelledby="projects-title">
       <p class="label">The workshop</p>
-      <h2 id="projects-title" class="section-title">Projects</h2>
+      <h2 id="projects-title" class="section-title">Apps &amp; projects</h2>
       <p class="section-intro">Try what’s live or follow what’s still taking shape.</p>
       <div class="grid">
         <article class="card" aria-labelledby="pocket-title">
-          <span class="badge">Live</span>
+          <div class="card-top"><img class="project-icon" alt="" width="64" height="64" src="./assets/glitchout-home/pocket-lab.webp"><span class="badge">Live app</span></div>
           <h3 id="pocket-title">Python Pocket Lab</h3>
           <p>A pocket-sized way to learn Python. Look up unfamiliar terms, work through puzzles and try your own code in Code Lab.</p>
           <a href="https://glitchout-co.github.io/Python-Pocket-Lab/">Open Pocket Lab</a>
@@ -160,22 +172,19 @@
         <article class="card" aria-labelledby="glitch-title">
           <span class="badge build">In development</span>
           <h3 id="glitch-title">Glitch-Core</h3>
-          <p>A curious digital fox companion with a personality of her own. Her standalone home is still taking shape.</p>
+          <p>Glitch is a playful cyber fox I’m building to offer optional tips across my apps. Her standalone home is still taking shape.</p>
           <a href="https://github.com/Glitchout-Co/Glitch-core">See Glitch-Core on GitHub</a>
         </article>
       </div>
     </section>
-    <section id="original" class="archive" aria-labelledby="original-title">
-      <div>
-        <p class="label">Where it started</p>
-        <h2 id="original-title" class="section-title">The original website</h2>
-        <p>Earlier creations, stories and case studies are still at naequarwe.github.io.</p>
-      </div>
-      <a href="https://naequarwe.github.io/">Visit the original website</a>
-    </section>
+    <aside class="news" aria-label="Fresh from the workshop">
+      <p class="label">Fresh from the workshop</p>
+      <p>Python Pocket Lab has a new icon, and Code Lab can save a draft in your browser so you can pick up where you left off.</p>
+    </aside>
   </main>
   <footer>
-    <div class="foot"><span>Glitchout Co.</span><a href="https://github.com/Glitchout-Co">Glitchout Co. on GitHub</a></div>
+    <div class="foot" id="original"><span class="foot-brand"><img class="brand-mark" src="./assets/glitchout-home/glitchout-co.webp" width="34" height="34" alt="">Glitchout Co. · Independent workshop</span><div class="foot-links"><a href="https://naequarwe.github.io/index.html">Glitchspace · where it started</a><a href="https://github.com/Glitchout-Co">Glitchout Co. on GitHub</a></div></div>
+    <p class="foot font-credit">HACKED by <a href="https://hackedfont.com/">David Libeau</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </footer>
 </body>
 </html>
