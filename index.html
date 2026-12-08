@@ -1,93 +1,190 @@
 <!doctype html>
-<html lang="en" data-theme="system">
+<html lang="en-AU">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Card Hub — Home</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="assets/bat.png" type="image/png" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./assets/glitchout-home/glitchout-co.webp">
+  <meta name="theme-color" content="#0c1019">
+  <meta name="description" content="Glitchout Co. is an independent workshop for learning tools, creative experiments and digital companions.">
+  <title>Glitchout Co. | Independent Digital Workshop</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1019;
+      --surface: #141a28;
+      --line: #343f55;
+      --ink: #f4f6fd;
+      --muted: #b5bfd5;
+      --cyan: #89f2ea;
+      --violet: #ceb4ff;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+      --pad: clamp(1rem, 4.5vw, 4rem);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 3px solid var(--violet); outline-offset: 5px; border-radius: .2rem; }
+    p, h1, h2, h3 { margin: 0; }
+    main, .bar, .foot { width: min(100%, 76rem); margin-inline: auto; padding-inline: var(--pad); }
+    header { border-bottom: 1px solid var(--line); }
+    .bar {
+      min-height: 4.5rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: .45rem 1.4rem; padding-block: .65rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: .65rem; min-height: 44px;
+      font-family: var(--mono); font-weight: 750; letter-spacing: -.04em; text-decoration: none;
+    }
+    .brand-mark { width: 44px; height: 44px; flex: none; display: block; border-radius: .5rem; object-fit: contain; }
+    .foot-brand { display: inline-flex; align-items: center; gap: .55rem; }
+    .foot-brand .brand-mark { width: 34px; height: 34px; }
+    nav { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--muted); }
+    nav a:hover, .foot a:hover { color: var(--cyan); text-decoration: underline; }
+    .skip {
+      position: absolute; z-index: 2; padding: .8rem; top: .5rem; left: var(--pad);
+      background: var(--ink); color: var(--bg); transform: translateY(-170%);
+    }
+    .skip:focus { transform: none; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--line);
+      border-radius: 1.4rem; margin-block: clamp(1rem, 4vw, 3rem); padding: clamp(1.5rem, 6vw, 4.4rem);
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); align-items: center;
+      gap: clamp(1.2rem, 5vw, 3.5rem);
+      background: linear-gradient(135deg, #141c2a, #151728 65%, #202039);
+    }
+    .label { font: 700 .875rem/1.5 var(--mono); letter-spacing: .115em; text-transform: uppercase; color: var(--cyan); }
+    h1 { margin: .65rem 0; font-size: clamp(2.65rem, 8.9vw, 6.6rem); line-height: .99; letter-spacing: -.085em; font-weight: 850; }
+    h1 span { color: var(--cyan); }
+    .motto { font-size: clamp(1.05rem, 2.3vw, 1.4rem); color: var(--violet); font-weight: 650; line-height: 1.45; }
+    .lede { max-width: 46ch; margin-top: 1rem; color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      margin-top: 1.4rem; padding: .75rem 1rem; border-radius: .55rem; background: var(--cyan);
+      color: #082323; font-weight: 760; text-decoration: none;
+    }
+    .cta:hover { background: #b7fff8; }
+    .signal { margin: 0; width: min(100%, 20rem); justify-self: center; }
+    .signal img { width: 100%; height: auto; display: block; border-radius: .9rem; border: 1px solid #46556a; }
+    .strip { border-block: 1px solid var(--line); padding-block: clamp(1.6rem, 4vw, 2.6rem); position: relative; }
+    .strip::before { content: ""; position: absolute; inset: -2px auto auto 0; width: 4.4rem; height: 4px; background: linear-gradient(90deg,var(--cyan) 0 47%, transparent 47% 58%,#e189fa 58% 100%); }
+    .card-top { display: flex; align-items: center; gap: .85rem; }
+    .project-icon { border: 1px solid #46556a; display: block; border-radius: .6rem; }
+    .news { padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-left: 3px solid #e189fa; border-radius: .3rem .8rem .8rem .3rem; margin-block: 0 clamp(2.7rem,6vw,4.6rem); }
+    .news p + p { color: var(--muted); line-height: 1.55; margin-top: .35rem; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; }
+    @media (prefers-reduced-motion: no-preference) { .cta:active { box-shadow: 3px 2px #e189fa,-2px -1px #69e8e0; } }
+    section { scroll-margin-top: 1rem; }
+    .section-title { font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.045em; margin: .2rem 0 .55rem; line-height: 1.15; }
+    .section-intro { max-width: 58ch; color: var(--muted); line-height: 1.6; }
+    .projects { margin-block: clamp(2.5rem, 6vw, 5rem); }
+    .grid {
+      margin-top: 1.3rem; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem;
+    }
+    .card {
+      display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.2rem, 4vw, 1.7rem);
+      border: 1px solid var(--line); border-radius: .9rem; background: var(--surface);
+    }
+    .badge {
+      color: var(--cyan); background: #243941; padding: .28rem .58rem; border-radius: .3rem;
+      font: 700 .875rem/1.4 var(--mono);
+    }
+    .badge.build { color: var(--violet); background: #372b4d; }
+    .card h3 { font-size: 1.4rem; letter-spacing: -.03em; margin: .8rem 0 .4rem; }
+    .card p { color: var(--muted); line-height: 1.6; margin-bottom: .65rem; }
+    .card a, .archive a { min-height: 44px; display: inline-flex; align-items: center; color: var(--cyan); font-weight: 720; }
+    .card a { margin-top: auto; }
+    .archive {
+      border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1.25rem, 4vw, 2rem);
+      display: flex; flex-wrap: wrap; gap: .7rem 2rem; align-items: center; justify-content: space-between;
+      margin-bottom: clamp(2.6rem, 6vw, 4.5rem);
+    }
+    .archive p:not(.label) { color: var(--muted); line-height: 1.6; max-width: 55ch; }
+    footer { border-top: 1px solid var(--line); }
+    .foot {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1rem; justify-content: space-between;
+      min-height: 4rem; color: var(--muted); padding-block: .5rem;
+    }
+    .foot a { min-height: 44px; display: inline-flex; align-items: center; color: inherit; }
+    @media (max-width: 46rem) {
+      .hero { grid-template-columns: 1fr; }
+      .signal { width: min(40vw, 9rem); justify-self: start; }
+      .hero .signal { grid-row: 1; }
+    }
+    @media (max-width: 27rem) {
+      .bar { align-items: flex-start; }
+      nav { width: 100%; gap: .1rem 1rem; }
+    }
+@font-face{font-family:"HACKED";src:url(./assets/glitchout-home/hacked.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap;}@font-face{font-family:"Space Grotesk";src:url(./assets/glitchout-home/space-grotesk.ttf) format("truetype");font-weight:300 700;font-style:normal;font-display:swap;}
+    .brand, nav, h2, h3, .motto, .cta { font-family: "Space Grotesk", system-ui, sans-serif; }
+    h2.section-title, .card h3 { font-weight: 500; }
+    .hero h1 { font-family: "HACKED", "Space Grotesk", sans-serif; font-size: clamp(2rem, 8.9vw, 6rem); letter-spacing: .015em; font-weight: 400; line-height: 1.03; text-transform: uppercase; }
+    .hero h1 .word { white-space: nowrap; color: var(--ink); }
+    .hero h1 .out { color: var(--cyan); }
+    .hero h1 .co { font-family: "Space Grotesk", sans-serif; font-size: .49em; color: var(--muted); text-transform: none; white-space: nowrap; }
+    .lede, .section-intro, .card p, .news p:not(.label) { font-family: "Times New Roman", Times, serif; font-size: 1.17rem; line-height: 1.58; }
+    .font-credit { font-size: .82rem; color: var(--muted); line-height: 1.5; padding-bottom: .6rem; }
+    .font-credit a { min-height: 0; display: inline; }
+  </style>
+
 </head>
-
 <body>
-
-  <!-- Loading overlay -->
-    <div id="loading" class="loading" aria-live="polite" aria-busy="true">
-      <img src="./assets/bat_flap.gif" alt="Loading…" class="loading-bat">
-      <p class="loading__text">Loading…</p>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#main-content"><img class="brand-mark" src="./assets/glitchout-home/glitchout-co.webp" width="44" height="44" alt="">Glitchout Co.</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Apps &amp; projects</a>
+        <a href="https://github.com/Glitchout-Co">GitHub</a>
+      </nav>
     </div>
-  <!-- End Loading Overlay-->
-
-  <!-- Sticky site header -->
-  <header class="site-header container sticky">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <a href="https://naequarwe.github.io/index.html" class="hide-link"><strong>Card&nbsp;Hub</strong></a>
-    </div>
-    <nav class="site-nav">
-      <a aria-current="page" class="disable">Home</a>
-      <a href="yugioh/index.html">Yu-Gi-Oh!</a>
-      <a href="mtg/index.html">MTG</a>
-      <a href="pokemon/index.html">Pokémon</a>
-    </nav>
-    <button id="themeToggle" class="btn icon" aria-label="Toggle theme">🌓</button>
   </header>
-
-  <main>
-    <!-- Big hero banner -->
-    <section class="hero hero--banner" role="banner" aria-label="Welcome">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__overlay" aria-hidden="true"></div>
-      <div class="hero__inner container">
-        <h1 class="hero__title">Your Trading Card Hub</h1>
-        <p class="hero__subtitle">Deck showcases, rules & quick links — all in one place.</p>
-        <div class="hero__actions">
-          <a class="btn primary" href="yugioh/index.html">Open Yu-Gi-Oh!</a>
-          <a class="btn" href="mtg/index.html">Open MTG</a>
-          <a class="btn" href="pokemon/index.html">Open Pokémon</a>
-        </div>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="studio-name">
+      <div>
+        <p class="label">Independent digital workshop</p>
+        <h1 id="studio-name"><span class="word">GLITCH<span class="out">OUT</span></span> <span class="co">Co.</span></h1>
+        <p class="motto">Break the pattern. Build the future.</p>
+        <p class="lede">I make tools I want to use and share what I learn along the way.</p>
+        <a class="cta" href="https://glitchout-co.github.io/Python-Pocket-Lab/">Open Python Pocket Lab</a>
+      </div>
+      <figure class="signal"><img alt="Glitchout Co. broken-ring logo" width="480" height="480" src="./assets/glitchout-home/glitchout-co.webp"></figure>
+    </section>
+    <section id="about" class="strip" aria-labelledby="about-title">
+      <p class="label">About the workshop</p>
+      <h2 id="about-title" class="section-title">Learn by building.</h2>
+      <p class="section-intro">Glitchout Co. is an independent workshop for personal software projects. It started with a simple idea: when I want to learn something, I build a tool I can use to practise it. Python Pocket Lab is the first one you can try.</p>
+    </section>
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <p class="label">The workshop</p>
+      <h2 id="projects-title" class="section-title">Apps &amp; projects</h2>
+      <p class="section-intro">Try what’s live or follow what’s still taking shape.</p>
+      <div class="grid">
+        <article class="card" aria-labelledby="pocket-title">
+          <div class="card-top"><img class="project-icon" alt="" width="64" height="64" src="./assets/glitchout-home/pocket-lab.webp"><span class="badge">Live app</span></div>
+          <h3 id="pocket-title">Python Pocket Lab</h3>
+          <p>A pocket-sized way to learn Python. Look up unfamiliar terms, work through puzzles and try your own code in Code Lab.</p>
+          <a href="https://glitchout-co.github.io/Python-Pocket-Lab/">Open Pocket Lab</a>
+        </article>
+        <article class="card" aria-labelledby="glitch-title">
+          <span class="badge build">In development</span>
+          <h3 id="glitch-title">Glitch-Core</h3>
+          <p>Glitch is a playful cyber fox I’m building to offer optional tips across my apps. Her standalone home is still taking shape.</p>
+          <a href="https://github.com/Glitchout-Co/Glitch-core">See Glitch-Core on GitHub</a>
+        </article>
       </div>
     </section>
-
-    <!-- Grid like buttons-->
-    <section class="grid-3 container">
-      <!-- Yu-Gi-Oh -->
-      <article class="card yugioh-card">
-        <a href="yugioh/index.html" class="card-link">
-          <h2>Yu-Gi-Oh!</h2>
-          <p class="muted">Deck showcase, test hands, and cheat sheets.</p>
-        </a>
-      </article>
-
-      <!-- MTG -->
-      <article class="card mtg-card">
-        <a href="mtg/index.html" class="card-link">
-          <h2>MTG</h2>
-          <p class="muted">Decks, rules primers, and board-state guides.</p>
-        </a>
-      </article>
-
-      <!-- Pokémon -->
-      <article class="card pokemon-card">
-        <a href="pokemon/index.html" class="card-link">
-          <h2>Pokémon</h2>
-          <p class="muted">Decklists, matchups, and notes.</p>
-        </a>
-      </article>
-    </section>
+    <aside class="news" aria-label="Fresh from the workshop">
+      <p class="label">Fresh from the workshop</p>
+      <p>Python Pocket Lab has a new icon, and Code Lab can save a draft in your browser so you can pick up where you left off.</p>
+    </aside>
   </main>
-
-  <footer class="site-footer container">
-    <small>&copy; <span id="year"></span> Card Hub</small>
+  <footer>
+    <div class="foot" id="original"><span class="foot-brand"><img class="brand-mark" src="./assets/glitchout-home/glitchout-co.webp" width="34" height="34" alt="">Glitchout Co. · Independent workshop</span><div class="foot-links"><a href="https://naequarwe.github.io/index.html">Glitchspace · where it started</a><a href="https://github.com/Glitchout-Co">Glitchout Co. on GitHub</a></div></div>
+    <p class="foot font-credit">HACKED by <a href="https://hackedfont.com/">David Libeau</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </footer>
-
-  <script src="main.js"></script>
-  <script>
-  // show as early as possible
-  document.addEventListener("DOMContentLoaded", () => showLoader?.());
-
-  // hide when page fully loaded
-  window.addEventListener("load", () => hideLoader?.());
-</script>
-
 </body>
 </html>
