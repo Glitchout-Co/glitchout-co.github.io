@@ -127,6 +127,20 @@
     .lede, .section-intro, .card p, .news p:not(.label) { font-family: "Times New Roman", Times, serif; font-size: 1.17rem; line-height: 1.58; }
     .font-credit { font-size: .82rem; color: var(--muted); line-height: 1.5; padding-bottom: .6rem; }
     .font-credit a { min-height: 0; display: inline; }
+
+    /* Short colour splits, without flashing or moving the text itself. */
+    @media (prefers-reduced-motion: no-preference) {
+      .title-glitch { --split: 2px; }
+      #studio-name { --split: 4px; }
+      .title-glitch.is-glitching {
+        animation: title-signal 540ms steps(1, end) var(--signal-delay, 0ms) 1;
+      }
+      @keyframes title-signal {
+        0%, 32%, 70%, 100% { text-shadow: none; }
+        12%, 56% { text-shadow: var(--split) 0 #53e9e5, calc(-1 * var(--split)) 1px #e189fa; }
+        23%, 63% { text-shadow: calc(-1 * var(--split)) 0 #53e9e5, var(--split) -1px #e189fa; }
+      }
+    }
   </style>
 
 </head>
@@ -146,7 +160,7 @@
     <section class="hero" aria-labelledby="studio-name">
       <div>
         <p class="label">Independent digital workshop</p>
-        <h1 id="studio-name"><span class="word">GLITCH<span class="out">OUT</span></span> <span class="co">Co.</span></h1>
+        <h1 id="studio-name" class="title-glitch" style="--signal-delay: 320ms"><span class="word">GLITCH<span class="out">OUT</span></span> <span class="co">Co.</span></h1>
         <p class="motto">Break the pattern. Build the future.</p>
         <p class="lede">I make tools I want to use and share what I learn along the way.</p>
         <a class="cta" href="https://glitchout-co.github.io/Python-Pocket-Lab/">Open Python Pocket Lab</a>
@@ -155,12 +169,12 @@
     </section>
     <section id="about" class="strip" aria-labelledby="about-title">
       <p class="label">About the workshop</p>
-      <h2 id="about-title" class="section-title">Learn by building.</h2>
+      <h2 id="about-title" class="section-title title-glitch" style="--signal-delay: 160ms">Learn by building.</h2>
       <p class="section-intro">Glitchout Co. is an independent workshop for personal software projects. It started with a simple idea: when I want to learn something, I build a tool I can use to practise it. Python Pocket Lab is the first one you can try.</p>
     </section>
     <section id="projects" class="projects" aria-labelledby="projects-title">
       <p class="label">The workshop</p>
-      <h2 id="projects-title" class="section-title">Apps &amp; projects</h2>
+      <h2 id="projects-title" class="section-title title-glitch" style="--signal-delay: 300ms">Apps &amp; projects</h2>
       <p class="section-intro">Try what’s live or follow what’s still taking shape.</p>
       <div class="grid">
         <article class="card" aria-labelledby="pocket-title">
@@ -186,5 +200,18 @@
     <div class="foot" id="original"><span class="foot-brand"><img class="brand-mark" src="./assets/glitchout-home/glitchout-co.webp" width="34" height="34" alt="">Glitchout Co. · Independent workshop</span><div class="foot-links"><a href="https://naequarwe.github.io/index.html">Glitchspace · where it started</a><a href="https://github.com/Glitchout-Co">Glitchout Co. on GitHub</a></div></div>
     <p class="foot font-credit">HACKED by <a href="https://hackedfont.com/">David Libeau</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </footer>
+
+  <script>
+    (() => {
+      if (!('IntersectionObserver' in window)) return;
+      const titles = document.querySelectorAll('.title-glitch');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, intersectionRatio }) => {
+          target.classList.toggle('is-glitching', intersectionRatio >= 0.3);
+        });
+      }, { threshold: 0.3 });
+      titles.forEach((title) => observer.observe(title));
+    })();
+  </script>
 </body>
 </html>
